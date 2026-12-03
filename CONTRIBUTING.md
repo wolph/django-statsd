@@ -41,7 +41,7 @@ Contributions are welcome. This guide covers the development workflow.
 
 ### Prerequisites
 
-- Python 3.10 or newer
+- Python 3.11 or newer
 - [uv](https://docs.astral.sh/uv/) (package manager)
 - [lefthook](https://github.com/evilmartians/lefthook) (git hooks)
 
@@ -184,7 +184,7 @@ warnings into errors, which is what CI does too.
 1. New functionality needs tests. Coverage is enforced at 100%.
 2. Every CI check has to pass: tests, lint, all four type checkers,
    docs and the documentation samples.
-3. The change should work on Python 3.10 through 3.14 and Django 5.2,
+3. The change should work on Python 3.11 through 3.14 and Django 5.2,
    6.0 and 6.1.
 
 ## Reporting bugs

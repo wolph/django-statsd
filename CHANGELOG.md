@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+### Breaking changes
+
+- Python 3.10 support is dropped, because Python 3.10 reached end of
+  life in October 2026. Python 3.11 through 3.14 are supported.
+
+### Internal
+
+- The development lock file moves to Pillow 13 and filelock 4.2.12,
+  whose security fixes need Python 3.11.
+
 ## 3.0.1 (2026-10-28)
 
 ### Fixed
