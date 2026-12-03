@@ -1,6 +1,6 @@
 # Kept separate from pyproject.toml so it can be shared across projects
 
-target-version = 'py310'
+target-version = 'py311'
 
 src = ['django_statsd']
 exclude = ['.tox', '.venv']

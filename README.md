@@ -88,7 +88,7 @@ response classified, and this response's status class.
 
 ## Requirements
 
-- Python 3.10 through 3.14
+- Python 3.11 through 3.14
 - Django 5.2, 6.0 or 6.1
 
 Celery and redis are optional. django-statsd patches them if they
