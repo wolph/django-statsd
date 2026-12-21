@@ -86,9 +86,10 @@ module-name = "django_statsd"
 
 [tool.pytest.ini_options]
 DJANGO_SETTINGS_MODULE = "tests.settings"
-testpaths = ["tests"]
+testpaths = ["django_statsd", "tests"]
 pythonpath = ["."]
 addopts = [
+    "--doctest-modules",
     "--cov=django_statsd",
     "--cov-report=term-missing",
     "--no-cov-on-fail",

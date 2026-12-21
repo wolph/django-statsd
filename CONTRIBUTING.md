@@ -2,7 +2,21 @@
 
 Contributions are welcome. This guide covers the development workflow.
 
-## Quick start
+<!-- ppt-begin: reporting -->
+## Reporting bugs
+
+Search the [existing issues](https://github.com/wolph/django-statsd/issues) first, then open
+a [new issue](https://github.com/wolph/django-statsd/issues/new/choose) with the bug report
+form. It asks for a reproduction, the real output and your versions, because
+those are needed to find the cause.
+
+Report a vulnerability privately instead, as described in
+[SECURITY.md](https://github.com/wolph/django-statsd/blob/develop/SECURITY.md).
+<!-- ppt-end: reporting -->
+
+Include the relevant `STATSD_*` settings and your `MIDDLEWARE` order.
+
+## Setting up
 
 1. Clone and install:
 
@@ -18,34 +32,13 @@ Contributions are welcome. This guide covers the development workflow.
    lefthook install
    ```
 
-3. Run the tests:
-
-   ```bash
-   uv run pytest
-   ```
-
-4. Lint and format:
-
-   ```bash
-   uv run ruff check django_statsd tests
-   uv run ruff format django_statsd tests
-   ```
-
-5. Type-check:
-
-   ```bash
-   uv run ty check django_statsd
-   ```
-
-## Development workflow
-
 ### Prerequisites
 
 - Python 3.11 or newer
 - [uv](https://docs.astral.sh/uv/) (package manager)
 - [lefthook](https://github.com/evilmartians/lefthook) (git hooks)
 
-### Running the full test suite
+## Running the tests
 
 ```bash
 uv run pytest
@@ -56,6 +49,19 @@ project in `tests/`. To run a subset:
 
 ```bash
 uv run pytest tests/test_middleware.py -x
+```
+
+Lint and format:
+
+```bash
+uv run ruff check django_statsd tests
+uv run ruff format django_statsd tests
+```
+
+Type-check:
+
+```bash
+uv run ty check django_statsd
 ```
 
 ### Running the matrix
@@ -72,6 +78,13 @@ tox -e py313-django61  # a single cell
 
 The coverage environment combines the data from every cell and fails
 under 100%, so a single cell on its own will report gaps.
+
+New functionality needs tests. Coverage is enforced at 100%. Every CI
+check has to pass: tests, lint, all four type checkers, docs and the
+documentation samples. The change should work on Python 3.11 through
+3.14 and Django 5.2, 6.0 and 6.1.
+
+## Development workflow
 
 ### Pre-commit hooks
 
@@ -179,38 +192,45 @@ uv run sphinx-build -W -b html docs docs/_build/html
 Open `docs/_build/html/index.html` to preview. The `-W` flag turns
 warnings into errors, which is what CI does too.
 
-## Pull request guidelines
-
-1. New functionality needs tests. Coverage is enforced at 100%.
-2. Every CI check has to pass: tests, lint, all four type checkers,
-   docs and the documentation samples.
-3. The change should work on Python 3.11 through 3.14 and Django 5.2,
-   6.0 and 6.1.
-
-## Reporting bugs
-
-File issues at <https://github.com/WoLpH/django-statsd/issues>.
-
-Include:
-
-- Your OS, Python version and Django version
-- The relevant `STATSD_*` settings and your `MIDDLEWARE` order
-- Steps to reproduce
-- Expected against actual behaviour
-
-For security issues, follow [SECURITY.md](SECURITY.md) instead of the
-public tracker.
-
+<!-- ppt-begin: formatting -->
 ## Automatic formatting
 
-Pull requests apply Ruff fixes before the lint check. With the autofix.ci
-app installed for this repository, those fixes are committed to the pull
-request branch, including forks. Findings Ruff cannot fix still fail CI.
-The CI lint job checks committed files on pushes. The separate autofix.ci
-workflow also runs on pushes to develop and master and can commit fixes.
+You don't have to spend time on formatting. On a pull request the autofix.ci
+app applies the fixes Ruff can make and commits them to your branch, also when
+you work from a fork. What Ruff can't fix still fails the lint check and needs
+your attention.
 
 Apply the same fixes locally with:
 
 ```console
 uvx --with tox-uv tox -e ruff-fix
 ```
+<!-- ppt-end: formatting -->
+
+<!-- ppt-begin: ai-use -->
+## AI use
+
+You can use AI tools, as long as you have read and understood every change you
+submit and answer review questions yourself. Say in one sentence which tool you
+used, what it did and what you checked. Pull requests and issues that an agent
+submits on its own aren't accepted.
+
+The full text is in
+[AI_POLICY.md](https://github.com/wolph/django-statsd/blob/develop/AI_POLICY.md).
+<!-- ppt-end: ai-use -->
+
+<!-- ppt-begin: pull-requests -->
+## Pull requests
+
+1. Create your branch from `develop` and open the pull request against
+   `develop`.
+2. Keep it to one change. For a new feature or a change in behaviour, open an
+   issue first so the design can be discussed before you write the code.
+3. Add tests, and update the documentation if the behaviour changes. A bug fix
+   comes with a test that fails without the fix.
+4. Run the tests locally and list the commands in the pull request.
+
+If a question about your pull request stays open for 14 days, it closes
+automatically. Leave a comment when you have time to continue, and it can be
+reopened.
+<!-- ppt-end: pull-requests -->
